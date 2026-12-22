@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pejvak DSP — Premium Audio Plugins</title>
-    <meta name="description" content="PEJVAK RVB — a professional hybrid algorithmic reverb with dual engines. Pure Rust, bit-exact CloudSeed port, and modern FFDN.">
+    <meta name="description" content="PEJVAK RVB — a professional hybrid algorithmic reverb with dual engines. Pure Rust, a faithful CloudSeed port, and a modern FFDN.">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="images/favicon.png">
@@ -1334,7 +1334,7 @@
     </section>
 
     <section class="hero" id="hero">
-        <div class="hero-badge fade-up">PEJVAK RVB v1.2.0 is out now</div>
+        <div class="hero-badge fade-up">PEJVAK RVB v1.2.1 is out now</div>
         <h1 class="fade-up">Hybrid Algorithmic <br><span>Reverb.</span></h1>
         <p class="fade-up">Experience the perfect blend of the legendary CloudSeed engine and a modern Filtered Feedback Delay Network. Pure Rust, zero-allocation DSP.</p>
 
@@ -1368,7 +1368,7 @@
             <div class="card fade-up">
                 <span class="card-icon">🌌</span>
                 <h3>Dual Engine Architecture</h3>
-                <p>Switch seamlessly between a bit-exact CloudSeed port and a modern FFDN engine for completely different reverb characters.</p>
+                <p>Switch seamlessly between a faithful CloudSeed port and a modern FFDN engine for completely different reverb characters.</p>
             </div>
             <div class="card fade-up">
                 <span class="card-icon">🌀</span>
@@ -1458,12 +1458,50 @@
         <p class="section-subtitle fade-up">Recent releases and improvements. Click a version to expand.</p>
 
         <div class="changelog-list">
-            <!-- v1.2.0 -->
+            <!-- v1.2.1 -->
             <details class="changelog-entry fade-up" open>
+                <summary>
+                    <span class="changelog-version">v1.2.1</span>
+                    <span class="changelog-date">December 22, 2026</span>
+                    <span class="changelog-badge">Latest</span>
+                </summary>
+                <div class="changelog-body">
+                    <h4>Changed</h4>
+                    <ul>
+                        <li><strong>Resizing is Size-menu only</strong> — dragging the window edge or corner snaps back to the size chosen in the menu. The forced aspect ratio was removed.</li>
+                        <li><strong>DPI-aware sizing</strong> — a Size percentage now looks the same on 100% and 150% displays, and <em>Set as default size</em> saves the real window size.</li>
+                    </ul>
+
+                    <h4>Fixed</h4>
+                    <ul>
+                        <li><strong>FL Studio resize lag and temporary freeze</strong> — fixed with a patched <code>baseview</code>.</li>
+                        <li><strong>Clipped UI after restoring a project in FL Studio (CLAP)</strong>.</li>
+                        <li><strong>White-noise bursts in FL Studio with large buffers</strong>.</li>
+                        <li><strong>CloudSeed tail depended on the host block size</strong> — the feedback period is now a constant 4096 samples.</li>
+                        <li><strong>NaN / Inf input samples</strong> are now replaced with silence, so they cannot poison the feedback network.</li>
+                        <li><strong>Engine switch ignored while the transport was stopped</strong>.</li>
+                        <li><strong>Unresponsive header buttons in some hosts</strong> (e.g. Cubase).</li>
+                        <li><strong>Preset dialog shared between instances</strong> — each instance now has its own.</li>
+                        <li><strong>Crash in the preset parser</strong> on malformed XML sections.</li>
+                    </ul>
+
+                    <h4>Security</h4>
+                    <ul>
+                        <li>Hardened the release workflow against shell injection through tag names.</li>
+                    </ul>
+
+                    <h4>Notes</h4>
+                    <ul>
+                        <li><strong>Test count</strong> — 86 tests: 48 DSP and 38 plugin tests.</li>
+                    </ul>
+                </div>
+            </details>
+
+            <!-- v1.2.0 -->
+            <details class="changelog-entry fade-up">
                 <summary>
                     <span class="changelog-version">v1.2.0</span>
                     <span class="changelog-date">November 5, 2026</span>
-                    <span class="changelog-badge">Latest</span>
                 </summary>
                 <div class="changelog-body">
                     <h4>Added</h4>
@@ -1626,17 +1664,25 @@
         <p class="fade-up">Download the latest version of PEJVAK RVB for your platform.</p>
 
         <div class="download-grid fade-up">
-            <a href="https://github.com/Pejvak-DSP/PejvakRVB/releases/latest" class="download-btn" target="_blank" rel="noopener">
+            <a href="https://github.com/Pejvak-DSP/PejvakRVB/releases/latest/download/PEJVAK-RVB-windows-x64-setup.exe" class="download-btn" target="_blank" rel="noopener">
                 <span>🪟</span> Download for Windows
             </a>
             <a href="https://github.com/Pejvak-DSP/PejvakRVB/releases/latest" class="download-btn" target="_blank" rel="noopener">
                 <span>🍎</span> Download for macOS
             </a>
-            <a href="https://github.com/Pejvak-DSP/PejvakRVB/releases/latest" class="download-btn" target="_blank" rel="noopener">
+            <a href="https://github.com/Pejvak-DSP/PejvakRVB/releases/latest/download/PEJVAK-RVB-linux-x64.tar.gz" class="download-btn" target="_blank" rel="noopener">
                 <span>🐧</span> Download for Linux
             </a>
         </div>
 
+        <p class="download-note fade-up">
+            Also available:
+            <a href="https://github.com/Pejvak-DSP/PejvakRVB/releases/latest/download/PEJVAK-RVB-windows-x64-portable.zip">Windows portable</a> ·
+            <a href="https://github.com/Pejvak-DSP/PejvakRVB/releases/latest/download/PEJVAK-RVB-linux-x64.deb">Linux .deb</a>
+        </p>
+        <p class="download-note fade-up">
+            The installers are not code-signed or notarized yet, so Windows SmartScreen and macOS Gatekeeper may show a warning.
+        </p>
         <p class="download-note fade-up">
             Not sure if your system is compatible? <a href="#requirements">Check the requirements ↓</a>
         </p>
@@ -1653,7 +1699,7 @@
                     <h3>Minimum</h3>
                 </div>
                 <ul class="req-list">
-                    <li><span class="req-key">OS</span><span class="req-val">Windows 10 · macOS 10.15 · Linux (glibc 2.31+)</span></li>
+                    <li><span class="req-key">OS</span><span class="req-val">Windows 10 · macOS 10.15 · Linux (glibc 2.43+)</span></li>
                     <li><span class="req-key">CPU</span><span class="req-val">x86_64 (SSE2) or Apple Silicon</span></li>
                     <li><span class="req-key">RAM</span><span class="req-val">4 GB</span></li>
                     <li><span class="req-key">Disk</span><span class="req-val">50 MB free space</span></li>
@@ -1668,7 +1714,7 @@
                 </div>
                 <ul class="req-list">
                     <li><span class="req-key">OS</span><span class="req-val">Windows 11 · macOS 12+ · Modern Linux</span></li>
-                    <li><span class="req-key">CPU</span><span class="req-val">Apple Silicon or x86_64 with AVX2</span></li>
+                    <li><span class="req-key">CPU</span><span class="req-val">Apple Silicon or a recent x86_64</span></li>
                     <li><span class="req-key">RAM</span><span class="req-val">8 GB or more</span></li>
                     <li><span class="req-key">Disk</span><span class="req-val">100 MB free (presets + manual cache)</span></li>
                     <li><span class="req-key">Format</span><span class="req-val">VST3 (64-bit) or CLAP</span></li>
@@ -1678,7 +1724,7 @@
 
         <p class="req-note fade-up">
             <strong>Note:</strong> Both VST3 and CLAP formats ship as native universal binaries on macOS (Intel + Apple Silicon).
-            AVX2 is used automatically when available for the SIMD fast path, but is never required.
+            The SIMD fast path uses SSE2 on x86_64 and NEON on Apple Silicon; AVX2 is not required.
         </p>
     </section>
 
@@ -1703,7 +1749,7 @@
                 <h3>CloudSeed</h3>
                 <div class="credit-name">Valdemar Erlingsson</div>
                 <div class="credit-desc">
-                    The original C++ reference. The CloudSeed engine is a faithful <code>f64</code> port of the <code>legacy-v1</code> branch and is bit-identical at the sample level.
+                    The original C++ reference. The CloudSeed engine is a faithful <code>f64</code> port of the <code>legacy-v1</code> branch and is bit-identical to the original when the host processes 4096-sample blocks. Other block sizes keep a constant 4096-sample feedback period.
                 </div>
                 <a href="https://github.com/ValdemarOrn/CloudSeed/tree/legacy-v1" target="_blank" rel="noopener">github.com/ValdemarOrn/CloudSeed</a>
             </div>
