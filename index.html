@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pejvak DSP — Premium Audio Plugins</title>
-    <meta name="description" content="PEJVAK RVB — a professional hybrid algorithmic reverb with dual engines. Pure Rust, a faithful CloudSeed port, and a modern FFDN.">
+    <meta name="description" content="PEJVAK RVB v1.2.2 — a hybrid algorithmic reverb plugin with CloudSeed and FFDN engines, six texture layers, ILLUSION granular cloud, and a Minisign2-verified updater.">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="images/favicon.png">
@@ -1334,7 +1334,7 @@
     </section>
 
     <section class="hero" id="hero">
-        <div class="hero-badge fade-up">PEJVAK RVB v1.2.1 is out now</div>
+        <div class="hero-badge fade-up">PEJVAK RVB v1.2.2 is out now</div>
         <h1 class="fade-up">Hybrid Algorithmic <br><span>Reverb.</span></h1>
         <p class="fade-up">Experience the perfect blend of the legendary CloudSeed engine and a modern Filtered Feedback Delay Network. Pure Rust, zero-allocation DSP.</p>
 
@@ -1410,6 +1410,11 @@
                 <h3>DAW Shortcut Forwarding</h3>
                 <p>Use Space, Numpad, and other standard DAW shortcuts directly from the plugin window — no focus loss.</p>
             </div>
+            <div class="card fade-up">
+                <span class="card-icon">🛡️</span>
+                <h3>Cryptographically Verified Updates</h3>
+                <p>The built-in updater requires a pinned Minisign2 signature and GitHub SHA-256 digest before accepting a downloaded release. HTTPS-only transfer and explicit user confirmation add further safeguards.</p>
+            </div>
         </div>
     </section>
 
@@ -1458,8 +1463,36 @@
         <p class="section-subtitle fade-up">Recent releases and improvements. Click a version to expand.</p>
 
         <div class="changelog-list">
-            <!-- v1.2.1 -->
+            <!-- v1.2.2 -->
             <details class="changelog-entry fade-up" open>
+                <summary>
+                    <span class="changelog-version">v1.2.2</span>
+                    <span class="changelog-date">December 27, 2026</span>
+                    <span class="changelog-badge">Latest</span>
+                </summary>
+                <div class="changelog-body">
+                    <h4>Security</h4>
+                    <ul>
+                        <li><strong>Minisign2 updater verification</strong> — downloaded installers and archives must have a valid detached <code>.minisig2</code> signature verified against the project's pinned SLH-DSA-SHA2-128s public key.</li>
+                        <li><strong>SHA-256 verification retained</strong> — downloads are also checked against the SHA-256 digest published by GitHub Releases; missing or mismatched verification data aborts the update.</li>
+                        <li><strong>Hardened download handling</strong> — updater requests are HTTPS-only, incomplete downloads are removed after verification failures, and each download uses an isolated temporary directory with restrictive permissions.</li>
+                    </ul>
+                    <h4>Compatibility &amp; distribution</h4>
+                    <ul>
+                        <li><strong>Windows</strong> — self-extracting <code>.exe</code> installer for the VST3 and CLAP plugins.</li>
+                        <li><strong>macOS</strong> — universal <code>.pkg</code> installer for Intel and Apple Silicon.</li>
+                        <li><strong>Linux</strong> — Debian/Ubuntu <code>.deb</code> package and a <code>.tar.gz</code> archive for other distributions.</li>
+                    </ul>
+                    <h4>Notes</h4>
+                    <ul>
+                        <li>Version <code>1.2.2</code> is the current package version declared by the plugin crate.</li>
+                        <li>Windows Authenticode signing and Apple Developer ID signing/notarization are not provided yet. macOS plugin bundles are ad-hoc signed.</li>
+                    </ul>
+                </div>
+            </details>
+
+            <!-- v1.2.1 -->
+            <details class="changelog-entry fade-up">
                 <summary>
                     <span class="changelog-version">v1.2.1</span>
                     <span class="changelog-date">December 22, 2026</span>
@@ -1667,21 +1700,21 @@
             <a href="https://github.com/Pejvak-DSP/PejvakRVB/releases/latest/download/PEJVAK-RVB-windows-x64-setup.exe" class="download-btn" target="_blank" rel="noopener">
                 <span>🪟</span> Download for Windows
             </a>
-            <a href="https://github.com/Pejvak-DSP/PejvakRVB/releases/latest" class="download-btn" target="_blank" rel="noopener">
-                <span>🍎</span> Download for macOS
+            <a href="https://github.com/Pejvak-DSP/PejvakRVB/releases/latest/download/PEJVAK-RVB-macos-universal.pkg" class="download-btn" target="_blank" rel="noopener">
+                <span>🍎</span> Download for macOS (Universal)
             </a>
-            <a href="https://github.com/Pejvak-DSP/PejvakRVB/releases/latest/download/PEJVAK-RVB-linux-x64.tar.gz" class="download-btn" target="_blank" rel="noopener">
-                <span>🐧</span> Download for Linux
+            <a href="https://github.com/Pejvak-DSP/PejvakRVB/releases/latest/download/PEJVAK-RVB-linux-x64.deb" class="download-btn" target="_blank" rel="noopener">
+                <span>🐧</span> Download for Linux (.deb)
             </a>
         </div>
 
         <p class="download-note fade-up">
             Also available:
-            <a href="https://github.com/Pejvak-DSP/PejvakRVB/releases/latest/download/PEJVAK-RVB-windows-x64-portable.zip">Windows portable</a> ·
-            <a href="https://github.com/Pejvak-DSP/PejvakRVB/releases/latest/download/PEJVAK-RVB-linux-x64.deb">Linux .deb</a>
+            <a href="https://github.com/Pejvak-DSP/PejvakRVB/releases/latest/download/PEJVAK-RVB-linux-x64.tar.gz">Linux .tar.gz (other distributions)</a> ·
+            <a href="https://github.com/Pejvak-DSP/PejvakRVB/releases/latest">All release files &amp; signatures</a>
         </p>
         <p class="download-note fade-up">
-            The installers are not code-signed or notarized yet, so Windows SmartScreen and macOS Gatekeeper may show a warning.
+            <strong>Signing status:</strong> Windows installer is not Authenticode-signed. The macOS package is not Developer ID-signed or notarized; its plugin bundles are ad-hoc signed. Windows SmartScreen and macOS Gatekeeper may therefore show security warnings.
         </p>
         <p class="download-note fade-up">
             Not sure if your system is compatible? <a href="#requirements">Check the requirements ↓</a>
@@ -1699,7 +1732,7 @@
                     <h3>Minimum</h3>
                 </div>
                 <ul class="req-list">
-                    <li><span class="req-key">OS</span><span class="req-val">Windows 10 · macOS 10.15 · Linux (glibc 2.43+)</span></li>
+                    <li><span class="req-key">OS</span><span class="req-val">64-bit Windows · macOS · Linux (distribution-compatible runtime)</span></li>
                     <li><span class="req-key">CPU</span><span class="req-val">x86_64 (SSE2) or Apple Silicon</span></li>
                     <li><span class="req-key">RAM</span><span class="req-val">4 GB</span></li>
                     <li><span class="req-key">Disk</span><span class="req-val">50 MB free space</span></li>
@@ -1713,7 +1746,7 @@
                     <h3>Recommended</h3>
                 </div>
                 <ul class="req-list">
-                    <li><span class="req-key">OS</span><span class="req-val">Windows 11 · macOS 12+ · Modern Linux</span></li>
+                    <li><span class="req-key">OS</span><span class="req-val">Current supported Windows, macOS, or Linux release</span></li>
                     <li><span class="req-key">CPU</span><span class="req-val">Apple Silicon or a recent x86_64</span></li>
                     <li><span class="req-key">RAM</span><span class="req-val">8 GB or more</span></li>
                     <li><span class="req-key">Disk</span><span class="req-val">100 MB free (presets + manual cache)</span></li>
@@ -1723,8 +1756,7 @@
         </div>
 
         <p class="req-note fade-up">
-            <strong>Note:</strong> Both VST3 and CLAP formats ship as native universal binaries on macOS (Intel + Apple Silicon).
-            The SIMD fast path uses SSE2 on x86_64 and NEON on Apple Silicon; AVX2 is not required.
+            <strong>Note:</strong> The macOS package is a universal build for Intel and Apple Silicon. PEJVAK RVB is distributed as VST3 and CLAP; actual compatibility also depends on your DAW and operating-system runtime. The SIMD implementation has architecture-appropriate fallbacks; AVX2 is not required.
         </p>
     </section>
 
