@@ -1413,7 +1413,7 @@
             <div class="card fade-up">
                 <span class="card-icon">🛡️</span>
                 <h3>Cryptographically Verified Updates</h3>
-                <p>The built-in updater requires a pinned Minisign2 signature and GitHub SHA-256 digest before accepting a downloaded release. HTTPS-only transfer and explicit user confirmation add further safeguards.</p>
+                <p>The built-in updater requires a pinned Minisign2 signature and GitHub SHA-256 digest before accepting a downloaded installer. HTTPS-only transfer and explicit user confirmation add further safeguards.</p>
             </div>
         </div>
     </section>
@@ -1473,9 +1473,9 @@
                 <div class="changelog-body">
                     <h4>Security</h4>
                     <ul>
-                        <li><strong>Minisign2 updater verification</strong> — downloaded installers and archives must have a valid detached <code>.minisig2</code> signature verified against the project's pinned SLH-DSA-SHA2-128s public key.</li>
+                        <li><strong>Minisign2 updater verification</strong> — downloaded installers must have a valid detached <code>.minisig2</code> signature verified against the project's pinned SLH-DSA-SHA2-128s public key.</li>
                         <li><strong>SHA-256 verification retained</strong> — downloads are also checked against the SHA-256 digest published by GitHub Releases; missing or mismatched verification data aborts the update.</li>
-                        <li><strong>Hardened download handling</strong> — updater requests are HTTPS-only, incomplete downloads are removed after verification failures, and each download uses an isolated temporary directory with restrictive permissions.</li>
+                        <li><strong>Hardened download handling</strong> — updater requests are HTTPS-only, incomplete downloads are removed after verification failures, and each installer download uses an isolated temporary directory with restrictive permissions.</li>
                     </ul>
                     <h4>Compatibility &amp; distribution</h4>
                     <ul>
@@ -1496,7 +1496,6 @@
                 <summary>
                     <span class="changelog-version">v1.2.1</span>
                     <span class="changelog-date">December 22, 2026</span>
-                    <span class="changelog-badge">Latest</span>
                 </summary>
                 <div class="changelog-body">
                     <h4>Changed</h4>
@@ -1723,40 +1722,39 @@
 
     <section id="requirements" class="requirements">
         <h2 class="section-title fade-up">System Requirements</h2>
-        <p class="section-subtitle fade-up">PEJVAK RVB runs on any modern 64-bit system.</p>
+        <p class="section-subtitle fade-up">Choose the package that matches your operating system and CPU architecture.</p>
 
         <div class="req-grid">
             <div class="req-card fade-up">
                 <div class="req-header">
                     <span class="req-icon">⚙️</span>
-                    <h3>Minimum</h3>
+                    <h3>Supported Builds</h3>
                 </div>
                 <ul class="req-list">
-                    <li><span class="req-key">OS</span><span class="req-val">64-bit Windows · macOS · Linux (distribution-compatible runtime)</span></li>
-                    <li><span class="req-key">CPU</span><span class="req-val">x86_64 (SSE2) or Apple Silicon</span></li>
-                    <li><span class="req-key">RAM</span><span class="req-val">4 GB</span></li>
-                    <li><span class="req-key">Disk</span><span class="req-val">50 MB free space</span></li>
-                    <li><span class="req-key">Format</span><span class="req-val">VST3 or CLAP host (64-bit)</span></li>
+                    <li><span class="req-key">Windows</span><span class="req-val">64-bit x86_64 installer</span></li>
+                    <li><span class="req-key">macOS</span><span class="req-val">Universal package: Intel and Apple Silicon</span></li>
+                    <li><span class="req-key">Linux</span><span class="req-val">x86_64: Debian/Ubuntu .deb or portable .tar.gz</span></li>
+                    <li><span class="req-key">Format</span><span class="req-val">64-bit VST3 and CLAP</span></li>
                 </ul>
             </div>
 
             <div class="req-card req-card--accent fade-up">
                 <div class="req-header">
                     <span class="req-icon">✨</span>
-                    <h3>Recommended</h3>
+                    <h3>Compatibility Notes</h3>
                 </div>
                 <ul class="req-list">
-                    <li><span class="req-key">OS</span><span class="req-val">Current supported Windows, macOS, or Linux release</span></li>
-                    <li><span class="req-key">CPU</span><span class="req-val">Apple Silicon or a recent x86_64</span></li>
-                    <li><span class="req-key">RAM</span><span class="req-val">8 GB or more</span></li>
-                    <li><span class="req-key">Disk</span><span class="req-val">100 MB free (presets + manual cache)</span></li>
-                    <li><span class="req-key">Format</span><span class="req-val">VST3 (64-bit) or CLAP</span></li>
+                    <li><span class="req-key">Linux</span><span class="req-val">Requires compatible X11, OpenGL, and ALSA runtime libraries</span></li>
+                    <li><span class="req-key">CPU</span><span class="req-val">AVX2 is not required; SIMD fallbacks are provided</span></li>
+                    <li><span class="req-key">RAM</span><span class="req-val">Minimum not specified by the project</span></li>
+                    <li><span class="req-key">Disk</span><span class="req-val">Depends on the package and DAW installation</span></li>
+                    <li><span class="req-key">Host</span><span class="req-val">A DAW that supports VST3 or CLAP</span></li>
                 </ul>
             </div>
         </div>
 
         <p class="req-note fade-up">
-            <strong>Note:</strong> The macOS package is a universal build for Intel and Apple Silicon. PEJVAK RVB is distributed as VST3 and CLAP; actual compatibility also depends on your DAW and operating-system runtime. The SIMD implementation has architecture-appropriate fallbacks; AVX2 is not required.
+            <strong>Note:</strong> The repository does not currently publish minimum RAM, disk-space, or operating-system-version requirements. Linux package dependencies are declared by the .deb package; the portable archive requires the runtime libraries listed in the README. Check your DAW's own plugin-format and OS compatibility requirements as well.
         </p>
     </section>
 
